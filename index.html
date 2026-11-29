@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>バクレツ縁日ナイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.palcade.ai/sdk/v2.5/palcade.js"></script>
+</head>
+<body>
+  <canvas id="world"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="vignette"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="cards"></div>
+    <div id="scorebox"><span class="lbl" data-t="score"></span><span id="score">0</span></div>
+    <div id="wavebox"><div id="waveName"></div><div id="waveLeft"></div></div>
+    <div id="bossbar" class="hidden"><div id="bossName"></div><div class="bar"><i id="bossFill"></i></div></div>
+    <div id="chainbox" class="hidden"><div id="chainNum">0</div><div id="chainLbl" data-t="chain">CHAIN</div><div id="relayLbl"></div></div>
+    <div id="feverbox"><div class="feverBar"><i id="feverFill"></i></div><div id="feverLbl">FEVER</div></div>
+    <div id="beatbar"><div class="lane" id="lane"></div><div class="target"></div></div>
+    <div id="hint"></div>
+    <div id="banner"></div>
+    <button id="menuBtn" class="iconBtn" aria-label="menu">≡</button>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touch" class="hidden">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <div id="slamBtn" data-t="good"></div>
+  </div>
+
+  <!-- title -->
+  <section id="title" class="screen">
+    <div class="keyart"></div>
+    <div class="titleInner">
+      <h1 id="logo"><span class="l1">バクレツ</span><span class="l2">縁日ナイト</span></h1>
+      <p id="tagline" data-t="tagline"></p>
+      <div id="loadWrap"><div id="loadBar"><i id="loadFill"></i></div><div id="loadTxt"></div></div>
+      <div class="btnRow" id="titleBtns">
+        <button id="playBtn" class="big" data-t="play" disabled></button>
+        <button id="howBtn" data-t="howto"></button>
+      </div>
+      <p class="controls" data-t="controlsLine"></p>
+    </div>
+    <div class="corner">
+      <button id="langBtn" class="small" data-t="lang"></button>
+      <button id="muteBtn" class="small"></button>
+    </div>
+  </section>
+
+  <!-- how to -->
+  <section id="how" class="screen hidden modal">
+    <div class="panel">
+      <h2 data-t="howto"></h2>
+      <ol>
+        <li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how4"></li><li data-t="how5"></li>
+      </ol>
+      <button id="howClose" data-t="close"></button>
+    </div>
+  </section>
+
+  <!-- lobby -->
+  <section id="lobby" class="screen hidden modal">
+    <div class="panel wide">
+      <h2 data-t="lobby"></h2>
+      <p class="sub" data-t="lobbyHint"></p>
+      <div id="seats"></div>
+      <div id="lobbyMsg"></div>
+      <div class="btnRow">
+        <button id="readyBtn" class="big"></button>
+        <button id="addBotBtn" data-t="addBot"></button>
+        <button id="startBtn" data-t="startNow"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- picks -->
+  <section id="picks" class="screen hidden modal">
+    <div class="panel wide">
+      <h2 data-t="pickTitle"></h2>
+      <p class="sub" id="pickSub"></p>
+      <div id="pickCards"></div>
+      <div id="pickWait" class="hidden" data-t="picked"></div>
+      <h3 data-t="teamBuilds"></h3>
+      <div id="team"></div>
+      <div id="teamNote"></div>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section id="results" class="screen hidden modal">
+    <div class="panel wide">
+      <h2 id="resTitle"></h2>
+      <p class="sub" id="resSub"></p>
+      <div id="resStats"></div>
+      <div id="resBest" class="hidden" data-t="best"></div>
+      <div id="resTeam"></div>
+      <div class="btnRow"><button id="againBtn" class="big" data-t="again"></button></div>
+    </div>
+  </section>
+
+  <!-- menu -->
+  <section id="menu" class="screen hidden modal">
+    <div class="panel">
+      <h2 data-t="paused"></h2>
+      <p class="sub" data-t="pausedNote"></p>
+      <div class="btnRow col">
+        <button id="resumeBtn" class="big" data-t="resume"></button>
+        <button id="menuHow" data-t="howto"></button>
+        <button id="menuLang" data-t="lang"></button>
+        <button id="menuMute"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="spectate" class="hidden" data-t="spectating"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
